@@ -11,14 +11,15 @@ export default definePlugin({
   create: () => ({
     activate(context) {
       context.upload.register({
+        ...{ background: "scoped-fetch-v1" as const },
         id: context.pluginId,
         name: __PLUGIN_META__.name,
-        upload: (file, config, signal?: AbortSignal) =>
+        upload: (file, config, signal?: AbortSignal, uploadFetch = context.fetch) =>
           upload(
             (input, init) => {
               const sourceSignal =
                 init?.signal ?? (input instanceof Request ? input.signal : undefined);
-              return context.fetch(input, {
+              return uploadFetch(input, {
                 ...init,
                 signal: AbortSignal.any([
                   context.signal,
