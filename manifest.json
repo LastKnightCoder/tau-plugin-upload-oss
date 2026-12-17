@@ -17,7 +17,7 @@
       "keywords": ["Alibaba Cloud", "OSS", "image hosting", "upload"]
     }
   },
-  "version": "0.3.7",
+  "version": "0.3.8",
   "targets": {
     "desktop": {
       "minAppVersion": "0.68.0"
